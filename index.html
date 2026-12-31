@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>TOBAR | e& CASH</title>
+<style>
+:root{--navy:#142b4a;--blue:#2587d8;--red:#e5232e;--ink:#263445;--muted:#718096;--line:#e6edf4}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Arial,"Tahoma",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.page{width:min(100%,440px);background:#fff;border:1px solid #e9eef4;border-radius:24px;box-shadow:0 14px 42px rgba(20,43,74,.09);padding:30px 24px 22px}
+.brand{display:flex;align-items:center;justify-content:center;gap:13px;direction:ltr;margin:2px auto 28px}
+.mark{width:48px;height:48px;flex:0 0 48px;border:2px solid #000;border-radius:4px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:var(--navy);font-weight:900;font-size:25px;letter-spacing:-2px;line-height:1}
+.mark span{white-space:nowrap;transform:translateX(-1px)}
+.brand-copy{text-align:left;direction:ltr;min-width:0}
+.brand-name{font-size:30px;font-weight:900;letter-spacing:1.8px;color:var(--navy);line-height:1.08;white-space:nowrap}
+.brand-sub{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--navy);margin-top:6px;white-space:nowrap}
+.rule{height:1px;background:var(--line);margin:0 0 25px}
+.cash-logo{direction:ltr;text-align:center;margin-bottom:22px}
+.cash-symbol{font-size:36px;font-weight:800;letter-spacing:-1.8px;color:var(--red);line-height:1}
+.cash-symbol .amp{font-weight:900}
+.cash-word{font-size:25px;font-weight:800;letter-spacing:3px;color:var(--red);margin-top:2px}
+h1{font-size:23px;color:var(--navy);text-align:center;margin:0 0 10px}
+.intro{font-size:14px;line-height:1.9;color:#64748b;text-align:center;margin:0 auto 24px;max-width:340px}
+.label{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:9px;text-align:center}
+.number{direction:ltr;text-align:center;font-size:27px;letter-spacing:1.2px;font-weight:800;color:var(--navy);background:#f7faff;border:1px solid #dce8f5;border-radius:14px;padding:16px 10px;margin-bottom:13px}
+button{width:100%;border:0;border-radius:13px;background:var(--navy);color:#fff;font-size:16px;font-weight:700;padding:15px;cursor:pointer;box-shadow:0 6px 16px rgba(20,43,74,.16)}
+button:active{transform:translateY(1px)}
+.note{font-size:12px;line-height:1.8;color:#7a8797;text-align:center;margin:17px 4px 26px}
+.footer{border-top:1px solid var(--line);padding-top:17px;text-align:center;direction:ltr;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:1.5px}
+.toast{min-height:18px;text-align:center;color:#198754;font-size:12px;margin-top:8px}
+@media(max-width:360px){.page{padding:24px 17px}.mark{width:48px;height:48px;flex-basis:48px;font-size:25px}.brand-name{font-size:26px}.brand-sub{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="brand" aria-label="TOBAR Electrical Solutions">
+    <div class="mark" aria-label="TB"><span>TB</span></div>
+    <div class="brand-copy">
+      <div class="brand-name">TOBAR</div>
+      <div class="brand-sub">ELECTRICAL SOLUTIONS</div>
+    </div>
+  </header>
+  <div class="rule"></div>
+  <section class="cash-logo" aria-label="e& CASH">
+    <div class="cash-symbol">e<span class="amp">&amp;</span></div>
+    <div class="cash-word">CASH</div>
+  </section>
+  <h1>التحويل عبر e&amp; Cash</h1>
+  <p class="intro">استخدم رقم المحفظة التالي لإتمام التحويل من خلال تطبيق e&amp; money أو وسيلة التحويل المتاحة لك.</p>
+  <div class="label">رقم المحفظة</div>
+  <div class="number" id="wallet">01152991523</div>
+  <button type="button" id="copyBtn">نسخ رقم المحفظة</button>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <p class="note">يرجى التأكد من رقم المحفظة واسم المستلم داخل تطبيقك قبل تأكيد التحويل.</p>
+  <footer class="footer">TOBAR · ELECTRICAL SOLUTIONS</footer>
+</main>
+<script>
+const copyBtn=document.getElementById('copyBtn');
+copyBtn.addEventListener('click',async()=>{
+  const value=document.getElementById('wallet').textContent.trim();
+  const toast=document.getElementById('toast');
+  try{
+    if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);}
+    else{
+      const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+      const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy failed');
+    }
+    toast.textContent='تم نسخ رقم المحفظة';
+  }catch(e){toast.textContent='تعذر النسخ تلقائيًا، يمكنك تحديد الرقم ونسخه يدويًا.';}
+});
+</script>
+</body>
+</html>
